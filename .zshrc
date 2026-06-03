@@ -1,150 +1,113 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
-
-# Path to your Oh My Zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
-
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time Oh My Zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
-
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting autojump extract)
-
-source $ZSH/oh-my-zsh.sh
-
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch $(uname -m)"
-
-# Set personal aliases, overriding those provided by Oh My Zsh libs,
-# plugins, and themes. Aliases can be placed here, though Oh My Zsh
-# users are encouraged to define aliases within a top-level file in
-# the $ZSH_CUSTOM folder, with .zsh extension. Examples:
-# - $ZSH_CUSTOM/aliases.zsh
-# - $ZSH_CUSTOM/macos.zsh
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-
-# homebrew
-export HOMEBREW_API_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api"
-export HOMEBREW_BOTTLE_DOMAIN="https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles"
-export HOMEBREW_BREW_GIT_REMOTE="https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/brew.git"
-export HOMEBREW_CORE_GIT_REMOTE="https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-core.git"
-
-# NVM
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# ==============================================================================
+# 环境变量和 PATH
+# ==============================================================================
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.bun/bin:$PATH"
 
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
 
-# claude code
-export PATH="$HOME/.local/bin:$PATH"
+# Claude Code
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=true
 
-# # 使用 eza 代替传统的 ls，添加图标、显示 Git 状态、按目录优先排序
-# alias ls='eza --icons --git --group-directories-first'
-# alias ll='eza -lh --icons --git --group-directories-first'
-# # 树状显示，洞察项目结构的神器
-# alias lt='eza --tree --level=2 --icons'
+# 非交互 shell 只需要环境变量，避免 prompt、补全、bindkey 等交互插件报错。
+[[ $- != *i* ]] && return 0
 
-# autojump
-[[ -s $(brew --prefix)/etc/profile.d/autojump.sh ]] && . $(brew --prefix)/etc/profile.d/autojump.sh
+# ==============================================================================
+# 历史记录
+# ==============================================================================
+# zsh 历史命令配置，autosuggestions 和 fzf 都依赖历史记录
+# HISTFILE: 历史记录文件路径
+# HISTSIZE: 内存中保留的历史条数
+# SAVEHIST: 写入文件的历史条数
+# share_history: 多个终端窗口共享历史
+# hist_ignore_all_dups: 有重复时只保留最新一条
+# hist_ignore_space: 命令前加空格不记录（用于敏感命令）
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+setopt share_history
+setopt hist_ignore_all_dups
+setopt hist_ignore_space
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# ==============================================================================
+# zsh-completions | 补全增强
+# ==============================================================================
+# 扩展 zsh 的 Tab 补全候选列表，支持更多命令的参数补全
+# 使用方法: 输入命令后按 Tab 键
+# 注意: fpath 必须在 compinit 之前，否则补全定义不会被扫描到
+[[ -d /opt/homebrew/share/zsh-completions ]] && fpath=(/opt/homebrew/share/zsh-completions $fpath)
+autoload -Uz compinit && compinit -u
+# Tab 补全时显示候选菜单，连续按 Tab 可用光标在列表中移动选择
+zstyle ':completion:*' menu select
+# 补全大小写不敏感，输入 cd dow 可以补出 Downloads
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# ==============================================================================
+# Starship | 终端提示符
+# ==============================================================================
+# 跨 shell 的提示符工具，显示当前目录、git 分支、语言版本等
+# 配置文件: ~/.config/starship.toml（不创建则使用默认样式）
+# 注意: 放在 compinit 之后，避免补全系统冲突
+if command -v starship >/dev/null 2>&1 && [[ ${TERM:-} != dumb ]]; then
+    eval "$(starship init zsh)"
+fi
+
+# ==============================================================================
+# fzf | 模糊搜索
+# ==============================================================================
+# 交互式模糊搜索工具，为 zsh 注册快捷键和补全
+# 使用方法:
+#   Ctrl+R  模糊搜索历史命令
+#   Ctrl+T  模糊搜索当前目录下的文件
+#   命令 **<Tab>  触发 fzf 补全，如: cd **<Tab>、kill **<Tab>
+if command -v fzf >/dev/null 2>&1 && [[ -t 0 && -t 1 ]]; then
+    source <(fzf --zsh)
+fi
+
+# ==============================================================================
+# zoxide | 智能目录跳转
+# ==============================================================================
+# 记录你访问过的目录，根据频率和时间智能匹配
+# 使用方法:
+#   z foo        跳转到路径包含 "foo" 的最常访问目录
+#   z foo bar    匹配同时包含 "foo" 和 "bar" 的路径
+#   zi foo       交互模式（配合 fzf 选择）
+# 数据文件: ~/.local/share/zoxide/db.zo（自动衰减，无需清理）
+# 注意: 不要设置 alias cd="z"，会导致 zoxide 无法正确记录访问
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
+
+# ==============================================================================
+# zsh-autosuggestions | 自动建议
+# ==============================================================================
+# 根据历史命令在光标后显示灰色建议
+# 使用方法: 输入时自动出现灰色提示，按 → 或 Ctrl+F 接受
+# 注意: 依赖历史记录，上面的 HISTFILE 配置不能少
+if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
+# ==============================================================================
+# zsh-syntax-highlighting | 语法高亮
+# ==============================================================================
+# 命令输入时实时着色：存在的命令绿色，不存在的红色，字符串高亮等
+# 注意: 官方要求必须是最后一个被 source 的插件，否则无法正确高亮其他插件的命令
+if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+
+# ==============================================================================
+# 快捷键
+# ==============================================================================
+# Ctrl+F 接受 autosuggestions 的建议（默认是 → 键，Ctrl+F 更顺手）
+if (( $+widgets[autosuggest-accept] )); then
+    bindkey '^F' autosuggest-accept
+fi
 
 # bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+[[ -r "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
 
 [[ -f ~/.zsh/aliases.zsh ]] && source ~/.zsh/aliases.zsh
 [[ -f ~/.zsh/functions.zsh ]] && source ~/.zsh/functions.zsh
