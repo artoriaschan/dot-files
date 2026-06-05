@@ -1,17 +1,11 @@
-# ==============================================================================
-# 环境变量和 PATH
-# ==============================================================================
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.bun/bin:$PATH"
-
-# opencode
-export PATH="$HOME/.opencode/bin:$PATH"
-
-# Claude Code
-export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=true
-
 # 非交互 shell 只需要环境变量，避免 prompt、补全、bindkey 等交互插件报错。
 [[ $- != *i* ]] && return 0
+
+# Interactive shells that are not login shells, such as some IDE terminals or
+# nested zsh sessions, still need the login PATH prepared in .zprofile.
+if [[ ! -o login && -r "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
+    source "${ZDOTDIR:-$HOME}/.zprofile"
+fi
 
 # ==============================================================================
 # 历史记录
@@ -90,15 +84,6 @@ if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; the
 fi
 
 # ==============================================================================
-# zsh-syntax-highlighting | 语法高亮
-# ==============================================================================
-# 命令输入时实时着色：存在的命令绿色，不存在的红色，字符串高亮等
-# 注意: 官方要求必须是最后一个被 source 的插件，否则无法正确高亮其他插件的命令
-if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-    source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-
-# ==============================================================================
 # 快捷键
 # ==============================================================================
 # Ctrl+F 接受 autosuggestions 的建议（默认是 → 键，Ctrl+F 更顺手）
@@ -106,8 +91,37 @@ if (( $+widgets[autosuggest-accept] )); then
     bindkey '^F' autosuggest-accept
 fi
 
-# bun completions
-[[ -r "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"
+# ==============================================================================
+# Node.js runtimes
+# ==============================================================================
+# nvm modifies the current shell, so it belongs in .zshrc rather than .zprofile.
+# Keep only NVM_DIR in .zprofile so login and non-login interactive shells agree.
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+    source "$NVM_DIR/nvm.sh"
+fi
 
-[[ -f ~/.zsh/aliases.zsh ]] && source ~/.zsh/aliases.zsh
-[[ -f ~/.zsh/functions.zsh ]] && source ~/.zsh/functions.zsh
+if [[ -s "$NVM_DIR/bash_completion" ]]; then
+    source "$NVM_DIR/bash_completion"
+fi
+
+# ==============================================================================
+# Runtime completions
+# ==============================================================================
+if [[ -r "$BUN_INSTALL/_bun" ]]; then
+    source "$BUN_INSTALL/_bun"
+fi
+
+# ==============================================================================
+# Local shell modules
+# ==============================================================================
+[[ -r "${ZDOTDIR:-$HOME}/.zsh/aliases.zsh" ]] && source "${ZDOTDIR:-$HOME}/.zsh/aliases.zsh"
+[[ -r "${ZDOTDIR:-$HOME}/.zsh/functions.zsh" ]] && source "${ZDOTDIR:-$HOME}/.zsh/functions.zsh"
+
+# ==============================================================================
+# zsh-syntax-highlighting | 语法高亮
+# ==============================================================================
+# 命令输入时实时着色：存在的命令绿色，不存在的红色，字符串高亮等
+# 注意: 官方要求必须是最后一个被 source 的插件，否则无法正确高亮其他插件的命令
+if [[ -r /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
+    source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi

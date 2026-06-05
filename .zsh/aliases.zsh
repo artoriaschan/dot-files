@@ -2,12 +2,14 @@
 # 别名
 # ==============================================================================
 # sfw
-alias npm="sfw npm"
-alias npx="sfw npx"
-alias pnpm="sfw pnpm"
-alias pnpx="sfw pnpx"
-alias yarn="sfw yarn"
-alias bun="sfw bun"
+if command -v sfw >/dev/null 2>&1; then
+  alias npm="sfw npm"
+  alias pnpm="sfw pnpm"
+  alias yarn="sfw yarn"
+  alias bun="sfw bun"
+  alias cargo="sfw cargo"
+  alias uv="sfw uv"
+fi
 
 # eza | 替代 ls，支持彩色输出、文件图标、目录优先
 # 使用方法: ls 普通列表, ll 详细列表, lt 树形视图
